@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SystemAtlas</AssemblyName>
+    <RootNamespace>SystemAtlas.Desktop</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0</Version>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../backend/SystemAtlas.Api/SystemAtlas.Api.csproj" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+    <EmbeddedResource Include="$(AtlasPayload)" LogicalName="SystemAtlas.Payload.zip" Condition="'$(AtlasPayload)' != ''" />
+  </ItemGroup>
+</Project>
